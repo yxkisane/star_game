@@ -1,0 +1,82 @@
+{
+  "classes": [
+    {
+      "id": "seed-support",
+      "key": "support",
+      "name": "辅助",
+      "desc": "增益与治疗",
+      "createdAt": "2025-09-12T02:27:37.826Z",
+      "updatedAt": "2025-09-12T02:27:37.826Z"
+    },
+    {
+      "id": "seed-sword",
+      "key": "sword",
+      "name": "剑士",
+      "desc": "平衡近战输出",
+      "createdAt": "2025-09-12T02:27:37.826Z",
+      "updatedAt": "2025-09-12T02:27:37.826Z"
+    },
+    {
+      "id": "seed-sniper",
+      "key": "sniper",
+      "name": "狙击",
+      "desc": "远程高爆发",
+      "createdAt": "2025-09-12T02:27:37.826Z",
+      "updatedAt": "2025-09-12T02:27:37.826Z"
+    },
+    {
+      "id": "seed-warlock",
+      "key": "warlock",
+      "name": "术士",
+      "desc": "法术与控制",
+      "createdAt": "2025-09-12T02:27:37.826Z",
+      "updatedAt": "2025-09-12T02:27:37.826Z"
+    },
+    {
+      "id": "seed-tank",
+      "key": "tank",
+      "name": "坦克",
+      "desc": "承伤与嘲讽",
+      "createdAt": "2025-09-12T02:27:37.826Z",
+      "updatedAt": "2025-09-12T02:27:37.826Z"
+    },
+    {
+      "id": "seed-special",
+      "key": "special",
+      "name": "特殊",
+      "desc": "机制型职业",
+      "createdAt": "2025-09-12T02:27:37.826Z",
+      "updatedAt": "2025-09-12T02:27:37.826Z"
+    },
+    {
+      "id": "seed-scout",
+      "key": "scout",
+      "name": "侦查",
+      "desc": "先手与情报",
+      "createdAt": "2025-09-12T02:27:37.826Z",
+      "updatedAt": "2025-09-12T02:27:37.826Z"
+    }
+  ],
+  "characters": [
+    {
+      "id": "ch_mfg7ynwl_or3oim",
+      "classId": "seed-sword",
+      "classKey": "sword",
+      "name": "班尼特",
+      "intro": "生活中处处充满“不幸”",
+  "avatarUrl": "/uploads/avatar/1757644149016-zcuvl1.jpeg",
+  "cardUrl": "/uploads/card/1757644150071-lyyxhv.jpeg",
+      "hp": 100,
+      "attack": 100,
+      "defense": 50,
+      "speed": 100,
+      "crit": 50,
+      "critDamage": 100,
+      "luck": 20,
+      "wisdom": 30,
+      "stamina": 100,
+      "createdAt": "2025-09-12T02:29:38.565Z",
+      "updatedAt": "2025-09-12T02:29:38.565Z"
+    }
+  ]
+}

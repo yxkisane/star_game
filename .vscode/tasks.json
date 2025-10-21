@@ -1,0 +1,451 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Install workspace and server deps",
+			"type": "shell",
+			"command": "pnpm install ; pnpm --filter star_game-server install",
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Create pnpm workspace file",
+			"type": "shell",
+			"command": "powershell -NoProfile -Command \"@'`npackages:`n  - 'server'`n'@ | Set-Content -Path pnpm-workspace.yaml -Encoding utf8\"",
+			"group": "build"
+		},
+		{
+			"label": "Create pnpm-workspace.yaml (retry)",
+			"type": "shell",
+			"command": "powershell -NoProfile -Command \"$content = @'\\npackages:\\n  - server\\n'@; Set-Content -Path pnpm-workspace.yaml -Value $content -Encoding utf8\"",
+			"group": "build"
+		},
+		{
+			"label": "Run server dev",
+			"type": "shell",
+			"command": "pnpm server",
+			"isBackground": true,
+			"group": "build"
+		},
+		{
+			"label": "Install body-parser in server",
+			"type": "shell",
+			"command": "pnpm --filter star_game-server add body-parser @types/body-parser -D",
+			"group": "build"
+		},
+		{
+			"label": "Install server prisma deps",
+			"type": "shell",
+			"command": "pnpm --filter star_game-server install",
+			"group": "build"
+		},
+		{
+			"label": "Generate Prisma Client",
+			"type": "shell",
+			"command": "pnpm --filter star_game-server prisma:generate",
+			"group": "build"
+		},
+		{
+			"label": "Install prisma CLI locally in server",
+			"type": "shell",
+			"command": "pnpm --filter star_game-server add -D prisma",
+			"group": "build"
+		},
+		{
+			"label": "Generate Prisma Client (retry)",
+			"type": "shell",
+			"command": "pnpm --filter star_game-server prisma:generate",
+			"group": "build"
+		},
+		{
+			"label": "Seed initial action categories and events",
+			"type": "shell",
+			"command": "pnpm --filter star_game-server seed",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Seed initial action categories and events (retry)",
+			"type": "shell",
+			"command": "pnpm --filter star_game-server seed",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Seed initial action categories and events (retry 2)",
+			"type": "shell",
+			"command": "pnpm --filter star_game-server seed",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Dev: web + server",
+			"type": "shell",
+			"command": "pnpm install ; pnpm dev",
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Generate Prisma Client (with basePrice)",
+			"type": "shell",
+			"command": "pnpm --filter star_game-server prisma:generate",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Create pnpm-workspace.yaml (retry)",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$content = @'\npackages:\n  - server\n'@; Set-Content -Path pnpm-workspace.yaml -Value $content -Encoding utf8"
+			]
+		},
+		{
+			"label": "Create pnpm workspace file (fixed)",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"@\"`npackages:`n  - 'server'`n\"@ | Set-Content -Path pnpm-workspace.yaml -Encoding utf8"
+			]
+		},
+		{
+			"label": "Run server dev",
+			"type": "shell",
+			"command": "pnpm server",
+			"isBackground": true,
+			"group": "build"
+		},
+		{
+			"label": "Build (strict)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc",
+				"$eslint - stylish"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Build server only",
+			"type": "shell",
+			"command": "pnpm --filter star_game-server build"
+		},
+		{
+			"label": "Build server (after map change)",
+			"type": "shell",
+			"command": "pnpm --filter star_game-server build"
+		},
+		{
+			"label": "Typecheck (build)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Typecheck (build)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Dev: web + server",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"install",
+				";",
+				"pnpm",
+				"dev"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Build server and generate Prisma client",
+			"type": "shell",
+			"command": "pnpm --filter star_game-server prisma:generate ; pnpm --filter star_game-server build",
+			"group": "build"
+		},
+		{
+			"label": "Generate Prisma Client (retry task)",
+			"type": "shell",
+			"command": "pnpm --filter star_game-server prisma:generate",
+			"group": "build"
+		},
+		{
+			"label": "Prisma migrate dev",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"--filter",
+				"star_game-server",
+				"prisma",
+				"migrate",
+				"dev",
+				"--name",
+				"add_event_conditions_refresh"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Build (strict)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Build web",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Build web (verify)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Build web (verify)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Build server and generate Prisma client",
+			"type": "shell",
+			"command": "pnpm --filter star_game-server prisma:generate ; pnpm --filter star_game-server build",
+			"group": "build"
+		},
+		{
+			"label": "Typecheck (build)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Build web (verify)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Build web (verify)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Build web (verify again)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Build web (verify)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Build server only (ad-hoc)",
+			"type": "shell",
+			"command": "pnpm --filter star_game-server build"
+		},
+		{
+			"label": "Run server dev (ad-hoc)",
+			"type": "shell",
+			"command": "pnpm --filter star_game-server dev",
+			"isBackground": true
+		},
+		{
+			"label": "Typecheck (build)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Build web (verify again)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Typecheck (build)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Build web (verify again)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Build web (verify)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Typecheck (build)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Build web (verify)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Build web (verify)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Typecheck (build)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Build web (verify)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Build web (verify)",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}
